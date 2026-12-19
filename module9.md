@@ -12,12 +12,47 @@ Algorithm:
 7.	Use the display function to visualize the stack's contents
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int stack[100], top = -1;
+
+void display()
+{
+    int i;
+
+    if(top == -1)
+    {
+        printf("Stack is empty");
+    }
+    else
+    {
+        printf("Stack elements:\n");
+
+        for(i = top; i >= 0; i--)
+        {
+            printf("%d\n", stack[i]);
+        }
+    }
+}
+
+int main()
+{
+    stack[++top] = 10;
+    stack[++top] = 20;
+    stack[++top] = 30;
+
+    display();
+
+    return 0;
+}
+```
+
 
 Output:
 
-//paste your output here
+<img width="327" height="80" alt="image" src="https://github.com/user-attachments/assets/fb128d66-e3b0-4de5-923c-4e272f548a9b" />
+
 
 
 
@@ -35,13 +70,41 @@ Algorithm:
 4.	Call the push function as needed.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+float stack[100];
+int top = -1;
+
+void push(float x)
+{
+    if(top == 99)
+    {
+        printf("Stack Overflow");
+    }
+    else
+    {
+        stack[++top] = x;
+        printf("Element pushed successfully");
+    }
+}
+
+int main()
+{
+    float x;
+
+    printf("Enter element: ");
+    scanf("%f", &x);
+
+    push(x);
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
-
+<img width="319" height="52" alt="image" src="https://github.com/user-attachments/assets/d254d36c-1809-4a22-b4af-0cab0e967131" />
 
 
 
@@ -61,12 +124,46 @@ Algorithm:
 4.	Call the display function and perform other queue operations as needed.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int queue[100];
+int front = 0, rear = -1;
+
+void display()
+{
+    int i;
+
+    if(rear == -1)
+    {
+        printf("Queue is empty");
+    }
+    else
+    {
+        printf("Queue elements:\n");
+
+        for(i = front; i <= rear; i++)
+        {
+            printf("%d\n", queue[i]);
+        }
+    }
+}
+
+int main()
+{
+    queue[++rear] = 10;
+    queue[++rear] = 20;
+    queue[++rear] = 30;
+
+    display();
+
+    return 0;
+}
+```
 
 Output:
+<img width="556" height="86" alt="image" src="https://github.com/user-attachments/assets/6a0541f4-9572-4462-8f11-9be26cf07bd2" />
 
-//paste your output here
 
 
 Result:
@@ -85,12 +182,41 @@ Algorithm:
 4.	Call the enqueue function as needed.
 
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+float queue[100];
+int front = 0, rear = -1;
+
+void enqueue(float x)
+{
+    if(rear == 99)
+    {
+        printf("Queue is full");
+    }
+    else
+    {
+        queue[++rear] = x;
+        printf("Element inserted successfully");
+    }
+}
+
+int main()
+{
+    float x;
+
+    printf("Enter element: ");
+    scanf("%f", &x);
+
+    enqueue(x);
+
+    return 0;
+}
+```
 
 Output:
+<img width="377" height="56" alt="image" src="https://github.com/user-attachments/assets/58da2d62-660f-423a-8dd9-dc1389c6821f" />
 
-//paste your output here
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -120,12 +246,48 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int queue[100];
+int front = -1, rear = -1;
 
+void delete()
+{
+    if(front == -1)
+    {
+        printf("Queue is empty");
+    }
+    else
+    {
+        printf("Deleted element: %d", queue[front]);
+
+        front++;
+
+        if(front > rear)
+        {
+            front = -1;
+            rear = -1;
+        }
+    }
+}
+
+int main()
+{
+    queue[++rear] = 10;
+    front = 0;
+
+    queue[++rear] = 20;
+    queue[++rear] = 30;
+
+    delete();
+
+    return 0;
+}
+```
 Output:
+<img width="261" height="34" alt="image" src="https://github.com/user-attachments/assets/073a1683-a743-4837-a010-c8714d43eef1" />
 
-//paste your output here
 
 
 Result:
